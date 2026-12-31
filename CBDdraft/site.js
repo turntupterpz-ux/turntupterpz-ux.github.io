@@ -58,8 +58,8 @@
         ]
       },
       {
-        id: "diamonds", name: "Diamonds", note: "THCa crystalline", render: "diamonds",
-        blurb: "Clear THCa crystal. The strongest value per gram on the menu.",
+        id: "diamonds", name: "Diamonds", note: "Crystalline", render: "diamonds",
+        blurb: "Clear crystal. The strongest value per gram on the menu.",
         from: 15, unit: "g",
         strains: [
           { name: "Purple Punch", type: "I" }
