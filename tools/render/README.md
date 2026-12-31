@@ -7,14 +7,14 @@ materials, studio lights and camera. Units are centimetres.
 | Script | What it makes |
 | --- | --- |
 | `rosin.py` | Whipped live rosin in a thick glass jar; the black lid unscrews and sets down beside it |
-| `diamonds.py` | An intergrown THCa crystal cluster with loose crystals and shards falling in |
-| `sauce.py` | A pool of amber terp sauce with THCa crystals dropping into it |
+| `diamonds.py` | An intergrown  crystal cluster with loose crystals and shards falling in |
+| `sauce.py` | A pool of amber terp sauce with  crystals dropping into it |
 | `sift.py` | A pile of dry sift on parchment, sprinkled in from above |
 | `crumble.py` | Porous golden crumble chunks tumbling onto parchment |
 | `disposable.py` | The 2g disposable: one pen standing, one lying (after the supplier photo). `--still` renders the studio shot with the white backdrop |
 
 Shared pieces: `common.py` (render settings, studio lights, camera framing, materials),
-`crystals.py` (THCa crystal shapes and material), `props.py` (lathe, parchment, grains).
+`crystals.py` ( crystal shapes and material), `props.py` (lathe, parchment, grains).
 
 ## Re-rendering
 

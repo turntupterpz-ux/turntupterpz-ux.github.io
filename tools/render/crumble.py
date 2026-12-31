@@ -1,4 +1,4 @@
-# BHO crumble: dry, porous golden chunks tumbling onto a sheet of parchment.
+# crumble: dry, porous golden chunks tumbling onto a sheet of parchment.
 import os, sys, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *

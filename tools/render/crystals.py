@@ -1,4 +1,4 @@
-# THCa crystal helpers shared by diamonds.py and sauce.py.
+#  crystal helpers shared by diamonds.py and sauce.py.
 import bpy, bmesh, math, random
 from mathutils import Vector, Matrix, Quaternion
 from common import principled, nodes, bsdf, light_shadows, mesh_object
@@ -115,8 +115,8 @@ def rest_matrix(ob, loc_xy, yaw, floor=0.0, pick=0):
     return m
 
 
-def thca_material(name, tint=(1.0, 0.96, 0.86), cloud=0.06, absorb=(1.0, 0.86, 0.55), density=0.12, rough=0.02):
-    """Clear THCa: glassy, faintly yellow, a little cloudy inside, with a wet terp film."""
+def _material(name, tint=(1.0, 0.96, 0.86), cloud=0.06, absorb=(1.0, 0.86, 0.55), density=0.12, rough=0.02):
+    """Clear : glassy, faintly yellow, a little cloudy inside, with a wet terp film."""
     m = principled(name, tint, rough, transmission=1.0, ior=1.55, coat=0.6, coat_rough=0.02)
     nt, ln = nodes(m)
     b = bsdf(m)

@@ -1,8 +1,8 @@
-# Live resin sauce: a pool of amber terp sauce with THCa crystals sitting in it.
+# Live resin sauce: a pool of amber terp sauce with  crystals sitting in it.
 import os, sys, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
-from crystals import crystal, union, apply_all, rest_matrix, thca_material, tumble, black_flag
+from crystals import crystal, union, apply_all, rest_matrix, _material, tumble, black_flag
 
 A = args()
 reset()
@@ -57,8 +57,8 @@ for poly in pool.data.polygons:
         poly.use_smooth = False
 
 # ------------------------------------------------------------------ crystals in the sauce
-clear = thca_material("thca_clear", tint=(1.0, 0.99, 0.97), cloud=0.02, absorb=(1.0, 0.92, 0.6), density=0.2)
-warm = thca_material("thca_warm", tint=(1.0, 0.98, 0.94), cloud=0.03, absorb=(1.0, 0.88, 0.42), density=0.5)
+clear = _material("_clear", tint=(1.0, 0.99, 0.97), cloud=0.02, absorb=(1.0, 0.92, 0.6), density=0.2)
+warm = _material("_warm", tint=(1.0, 0.98, 0.94), cloud=0.03, absorb=(1.0, 0.88, 0.42), density=0.5)
 
 
 def bake(ob):

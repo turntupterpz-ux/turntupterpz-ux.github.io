@@ -58,8 +58,8 @@
         ]
       },
       {
-        id: "diamonds", name: "Diamonds", note: "THCa crystalline", render: "diamonds",
-        blurb: "Clear THCa crystal. The strongest value per gram on the menu.",
+        id: "diamonds", name: "Diamonds", note: " crystalline", render: "diamonds",
+        blurb: "Crystalline extracts. The strongest value per gram on the menu.",
         from: 15, unit: "g",
         strains: [
           { name: "Purple Punch", type: "I" }
@@ -87,7 +87,7 @@
         prices: [20, 40, 55, 80, 145]
       },
       {
-        id: "crumble", name: "BHO Crumble", note: "Budget friendly", render: "crumble",
+        id: "crumble", name: "Crumble", note: "Budget friendly", render: "crumble",
         blurb: "Dry, easy-to-handle crumble priced by the half and full zip.",
         from: 65, unit: "½ zip",
         strains: [
@@ -96,8 +96,8 @@
         tiers: [["1/2 zip", 65], ["1 zip", 85], ["2 zip", 145]]
       },
       {
-        id: "sugar", name: "BHO Sugar", note: "Budget friendly", render: "crumble",
-        blurb: "Wet, sugary BHO priced by the half and full zip.",
+        id: "sugar", name: "Sugar", note: "Budget friendly", render: "crumble",
+        blurb: "Wet, sugary priced by the half and full zip.",
         from: 75, unit: "½ zip",
         strains: [
           { name: "MAC 1", type: "H" }

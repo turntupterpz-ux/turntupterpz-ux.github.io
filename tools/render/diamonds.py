@@ -1,15 +1,15 @@
-# THCa diamonds: an upright intergrown cluster with loose crystals and shards around it.
+#  diamonds: an upright intergrown cluster with loose crystals and shards around it.
 import os, sys, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
-from crystals import crystal, union, apply_all, rest_matrix, thca_material, tumble, black_flag
+from crystals import crystal, union, apply_all, rest_matrix, _material, tumble, black_flag
 
 A = args()
 reset()
 rng = random.Random(11)
 
-clear = thca_material("thca_clear", tint=(1.0, 0.99, 0.97), cloud=0.02, absorb=(1.0, 0.9, 0.66), density=0.18)
-warm = thca_material("thca_warm", tint=(1.0, 0.98, 0.94), cloud=0.03, absorb=(1.0, 0.9, 0.42), density=0.45)
+clear = _material("_clear", tint=(1.0, 0.99, 0.97), cloud=0.02, absorb=(1.0, 0.9, 0.66), density=0.18)
+warm = _material("_warm", tint=(1.0, 0.98, 0.94), cloud=0.03, absorb=(1.0, 0.9, 0.42), density=0.45)
 
 
 def bake(ob):
