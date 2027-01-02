@@ -1,0 +1,54 @@
+/* Draft A — "Signal": editorial hero + sticky sidebar nav.
+   Loaded after shared.css. Still phone-safe: only (min-width: 900px) rules. */
+
+@media (min-width: 900px) {
+  /* ---- hero becomes a two-column editorial layout ---- */
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    min-height: calc(100vh - 70px);
+    padding: 0 40px 120px;
+    gap: 40px;
+  }
+  .top h1 { grid-column: 1; grid-row: 1; font-size: clamp(3rem, 5.6vw, 5.4rem); line-height: .95; }
+  .proofline { grid-column: 1; grid-row: 2; justify-self: start; }
+  .top .quotes { grid-column: 1 / -1; grid-row: 3; }
+  .top .stack { grid-column: 1; grid-row: 4; }
+  .top .ctas { grid-column: 1; grid-row: 5; max-width: 560px; }
+  .top .ship-line { grid-column: 1; grid-row: 6; justify-self: start; }
+  .top .top-art {
+    grid-column: 2; grid-row: 1 / 6;
+    width: min(42vw, 560px); margin: 0;
+    justify-self: end; align-self: center;
+    position: static; transform: rotate(-4deg);
+  }
+
+  /* ---- sticky section rail on the left of wide screens ---- */
+  @media (min-width: 1280px) {
+    main { position: relative; }
+    main::before {
+      content: ""; position: fixed; left: 24px; top: 50%; transform: translateY(-50%);
+      width: 3px; height: 120px; background: var(--line);
+    }
+  }
+
+  /* ---- scam section: quote wall, not a swipe row ---- */
+  .scam .quotes { grid-template-columns: repeat(4, 1fr); }
+  .scam > .wrap > p { max-width: 60ch; }
+
+  /* ---- menu: two-column price grid inside each open item ---- */
+  .mprices .row { align-items: center; }
+  .mprices .row b { flex-basis: 220px; }
+
+  /* ---- vouch wall: 8 columns ---- */
+  @media (min-width: 1280px) { .vgrid { grid-template-columns: repeat(8, 1fr); } }
+
+  /* ---- footer section: shipping + faq side by side ---- */
+  .end { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; align-items: start; }
+  .end > .sec-k, .end > h2 { grid-column: 1 / -1; }
+  .end > .ship-rows { grid-column: 1; }
+  .end > .faq { grid-column: 2; }
+  .end > .links, .end > .ctas, .end > .ship-line { grid-column: 1 / -1; justify-self: center; }
+  .end > .ctas { width: min(560px, 100%); }
+}
