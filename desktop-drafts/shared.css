@@ -1,68 +1,99 @@
-/* Desktop overrides — shared foundation for both drafts.
-   Loaded AFTER proof.css/night.css/dialogs.css. Every rule below sits inside
-   @media (min-width: 900px), so phone (< 900px) rendering is untouched.
-   Colors are reused verbatim from the Night Shift palette; no new colors. */
+/* Desktop overrides — shared foundation for both drafts. v2: full redesign.
+   Loaded AFTER proof.css/night.css/dialogs.css. Every rule sits inside
+   @media (min-width: 900px) so phone rendering is untouched.
+   Colors reused verbatim from the Night Shift palette; no new colors. */
 
 @media (min-width: 900px) {
-  /* ---- wider, calmer page shell ---- */
+  /* ================= page shell ================= */
   body { font-size: 16px; }
-  .wrap { max-width: 1080px; padding: 0 40px; }
-  .sec { padding: 96px 40px; }
-  section[id], [aria-labelledby] { scroll-margin-top: 84px; }
+  .wrap { max-width: 1240px; padding: 0 48px; }
+  .sec { padding: 120px 48px; }
+  section[id], [aria-labelledby] { scroll-margin-top: 88px; }
 
-  /* ---- header: full-width bar with room to breathe ---- */
-  .bar { padding: 14px 40px; }
-  .brand { font-size: 1rem; }
-  .brand img { width: 36px; height: 36px; }
-  .pill { min-height: 42px; padding: 0 20px; }
+  /* ================= header ================= */
+  .bar { padding: 16px 48px; position: sticky; top: 0; }
+  .brand { font-size: 1.05rem; }
+  .brand img { width: 40px; height: 40px; }
+  .pill { min-height: 44px; padding: 0 22px; font-size: .82rem; }
 
-  /* ---- kill the phone-only thumb dock (desktop keeps its own CTAs) ---- */
+  /* ================= kill the phone thumb dock ================= */
   .dock-glow { display: none !important; }
-  .fine { padding-bottom: 40px; }
+  .fine { padding: 32px 48px 48px; text-align: center; }
 
-  /* ---- hero: bigger type, no shrunken art ---- */
-  .top { padding: 64px 40px 96px; gap: 22px; }
-  .top h1 { font-size: clamp(2.6rem, 5.2vw, 4.6rem); }
-  .top .top-art { width: 340px; margin: 0 0 -80px auto; }
+  /* ================= BIG Telegram / WhatsApp buttons ================= */
+  .ctas { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .cta2 {
+    min-height: 96px;
+    padding: 14px 28px 14px 14px;
+    gap: 18px;
+    border-radius: 12px;
+  }
+  .cta2-ic { width: 68px; height: 68px; }
+  .cta2-ic svg { width: 34px; height: 34px; }
+  .cta2-txt { gap: 4px; }
+  .cta2-txt b { font-size: 1.5rem; }
+  .cta2-txt small { font-size: .95rem; }
 
-  /* ---- quotes: grid instead of swipe carousel ---- */
-  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  /* ================= quotes: grid, not carousel ================= */
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
            overflow: visible; padding: 0; margin: 0; scroll-snap-type: none; }
-  .quote { flex-basis: auto; max-width: none; }
-  .quote:hover { outline: 1px solid rgba(182, 255, 59, .5); }
+  .quote { flex-basis: auto; max-width: none; grid-template-columns: 96px 1fr; gap: 16px; padding: 16px; }
+  .quote img { width: 96px; height: 144px; }
+  .quote q { font-size: 1.15rem; }
+  .quote:hover { outline: 2px solid rgba(182, 255, 59, .6); }
 
-  /* ---- hover states (the phone has no hover) ---- */
+  /* ================= hover states ================= */
   .cta2 { transition: filter .15s ease, transform .15s ease; }
-  .cta2:hover { filter: brightness(1.08); transform: translateY(-2px); }
+  .cta2:hover { filter: brightness(1.08); transform: translateY(-3px); }
   .cta2:active { transform: none; }
-  .pill:hover, .btn:hover { background: rgba(238, 243, 234, .08); }
+  .pill:hover, .btn:hover { background: rgba(238, 243, 234, .1); }
   .links a:hover { text-decoration: underline; }
-  .vgrid button:hover img { transform: scale(1.05); }
+  .vgrid button:hover img { transform: scale(1.06); }
   .vgrid button img { transition: transform .3s ease; }
-  .mitem summary:hover { background: rgba(238, 243, 234, .04); }
+  .mitem summary:hover { background: rgba(238, 243, 234, .05); }
   .faq summary:hover { color: #b6ff3b; }
+  .faq summary { transition: color .15s ease; }
 
-  /* ---- bigger screens: more vouches visible at once ---- */
-  .vgrid { grid-template-columns: repeat(6, 1fr); gap: 10px; }
-  .vgrid button { border-radius: 6px; }
+  /* ================= vouch wall ================= */
+  .vgrid { grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .vgrid button { border-radius: 8px; }
 
-  /* ---- menu rows: comfortable padding on a wide screen ---- */
-  .mitem summary { padding: 18px 8px; }
-  .mitem summary img { width: 64px; height: 64px; }
-  .mprices { padding: 14px 8px 18px; }
+  /* ================= menu rows ================= */
+  .mlist { gap: 0; }
+  .mitem summary { padding: 22px 12px; }
+  .mitem summary img { width: 72px; height: 72px; }
+  .mitem summary b { font-size: 1.2rem; }
+  .mitem summary small { font-size: .92rem; }
+  .mitem summary em { font-size: 1.5rem; }
+  .mprices { padding: 16px 12px 24px; }
+  .mprices .p { padding: 6px 12px; font-size: .88rem; }
 
-  /* ---- shipping + faq columns ---- */
-  .ship-rows p { padding: 18px 8px; }
-  .faq details { padding: 14px 8px; }
-  .faq summary { font-size: 1.05rem; }
-  .faq p { font-size: .98rem; line-height: 1.55; }
+  /* ================= shipping + faq ================= */
+  .ship-rows p { padding: 20px 12px; font-size: 1.05rem; }
+  .faq details { padding: 16px 12px; }
+  .faq summary { font-size: 1.1rem; }
+  .faq p { font-size: 1rem; line-height: 1.6; }
 
-  /* ---- how-it-works steps side by side ---- */
-  .how { grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .how p { border-top: 1px solid var(--line); padding: 18px 2px 0; }
+  /* ================= how-it-works ================= */
+  .how { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .how p { border-top: 1px solid var(--line); padding: 22px 2px 0; }
+  .how span { font-size: 1rem; }
 
-  /* ---- section headings scale up ---- */
-  .sec h2 { font-size: 3.2rem; }
-  .sec-k { font-size: .8rem; }
-  .scam > .wrap > p { font-size: 1.05rem; }
+  /* ================= headings ================= */
+  .sec h2 { font-size: 3.6rem; margin-bottom: 24px; }
+  .sec-k { font-size: .82rem; margin-bottom: 12px; }
+  .scam > .wrap > p { font-size: 1.1rem; max-width: 62ch; }
+
+  /* ================= stack of screenshots ================= */
+  .stack img { width: 56px; height: 78px; margin-left: -18px; }
+  .stack small { font-size: .95rem; }
+
+  /* ================= proofline + ship-line ================= */
+  .proofline { font-size: .85rem; padding: 8px 16px; }
+  .ship-line { font-size: .95rem; }
+
+  /* ================= vouch viewer: desktop chrome ================= */
+  .vv-close { width: 48px; height: 48px; font-size: 1.5rem; }
+  .vv-count { font-size: .9rem; }
+  .vv-nav { width: 22%; }
 }

@@ -1,46 +1,52 @@
-/* Draft B — "Ledger": menu-first dashboard.
-   Loaded after shared.css. Only (min-width: 900px) rules; mobile untouched. */
+/* Draft B — "Ledger" v2: full menu-first redesign. Loaded after shared.css.
+   Only (min-width: 900px) rules; mobile untouched. */
 
 @media (min-width: 900px) {
-  /* ---- hero: centered, compact, CTA-forward ---- */
-  .top { text-align: center; align-items: center; padding: 48px 40px 88px; gap: 20px; }
-  .top h1 { font-size: clamp(2.6rem, 4.6vw, 4.2rem); max-width: 22ch; margin: 0 auto; }
-  .top .top-art { position: static; width: 220px; margin: 0 auto -40px; transform: none; }
+  /* ================= hero: centered, compact, CTA-forward ================= */
+  .top {
+    text-align: center; align-items: center;
+    min-height: calc(100svh - 76px);
+    padding: 48px 48px 120px; gap: 24px;
+    justify-content: center;
+  }
+  .top h1 { font-size: clamp(2.8rem, 5vw, 4.8rem); max-width: 24ch; margin: 0 auto; line-height: .95; }
+  .top .top-art { position: static; width: 300px; margin: 0 auto -60px; transform: none; }
   .proofline { align-self: center; }
-  .top .quotes { max-width: 1160px; margin: 8px auto 0; }
-  .top .stack { justify-self: center; }
-  .top .ctas { max-width: 640px; margin: 0 auto; }
+  .top .quotes { max-width: 1240px; margin: 8px auto 0; width: 100%; }
+  .top .stack { justify-self: center; margin: 0 auto; }
+  .top .ctas { width: min(760px, 100%); margin: 0 auto; }
   .top .ship-line { justify-content: center; }
   .top::after { height: 60px; }
 
-  /* ---- menu becomes the dominant section: tighter, denser rows ---- */
-  #menu { padding-top: 72px; }
-  .mlist { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
-  .mitem summary img { width: 56px; height: 56px; }
-  .mitem summary em { font-size: 1.3rem; }
-  .mprices { grid-template-columns: 1fr; }
+  /* ================= menu: dominant section, dense 2-column price list ================= */
+  #menu { padding-top: 96px; }
+  .mlist { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; }
+  .mitem summary { padding: 18px 8px; }
+  .mitem summary img { width: 64px; height: 64px; }
+  .mitem summary em { font-size: 1.35rem; }
+  .mprices { padding: 10px 8px 18px; }
 
-  /* ---- vouch wall: 8 across, tight gutter, no rounded corners ---- */
-  .vgrid { grid-template-columns: repeat(8, 1fr); gap: 4px; border-radius: 0; }
-  .vgrid button { border-radius: 0; }
-  .more { margin-top: 24px; }
+  /* ================= vouch wall: 8 across, tight gutter ================= */
+  .vgrid { grid-template-columns: repeat(8, 1fr); gap: 6px; }
+  .vgrid button { border-radius: 4px; }
+  .more { margin-top: 32px; }
+  .btn { min-height: 56px; padding: 0 32px; font-size: .95rem; }
 
-  /* ---- scam strip: 4 quotes in a row ---- */
-  .scam .quotes { grid-template-columns: repeat(4, 1fr); }
+  /* ================= scam strip: 4 quotes, text-only cards ================= */
+  .scam .quotes { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .scam .quote { grid-template-columns: 1fr; }
+  .scam .quote img { display: none; }
+  .scam > .wrap > p { margin-bottom: 32px; }
 
-  /* ---- footer: three columns (shipping | faq | links+ctas) ---- */
-  .end { display: grid; grid-template-columns: 5fr 7fr; gap: 24px 56px; align-items: start; }
+  /* ================= footer: shipping | faq, CTAs full width ================= */
+  .end { display: grid; grid-template-columns: 5fr 7fr; gap: 32px 72px; align-items: start; }
   .end > .sec-k, .end > h2 { grid-column: 1 / -1; }
   .end > .ship-rows { grid-column: 1; grid-row: 3; }
   .end > .faq { grid-column: 2; grid-row: 3 / 5; }
-  .end > .links { grid-column: 1; grid-row: 4; justify-self: start; }
-  .end > .ctas { grid-column: 1; grid-row: 5; grid-template-columns: 1fr; max-width: 320px; }
-  .end > .ship-line { grid-column: 1 / -1; grid-row: 6; justify-content: center; }
+  .end > .links { grid-column: 1 / -1; grid-row: 5; justify-self: center; gap: 12px 40px; }
+  .end > .ctas { grid-column: 1 / -1; grid-row: 6; justify-self: center; width: min(760px, 100%); }
+  .end > .ship-line { grid-column: 1 / -1; grid-row: 7; justify-content: center; }
 
-  /* ---- how-it-works: inline single row ---- */
+  /* ================= how-it-works: one row ================= */
   .how { grid-template-columns: repeat(3, 1fr); }
-
-  /* ---- header gains section anchors on wide screens ---- */
-  .bar { gap: 24px; }
-  .bar nav, .bar .bar-links { display: flex; gap: 20px; margin-left: auto; margin-right: 24px; }
 }

@@ -1,54 +1,56 @@
-/* Draft A — "Signal": editorial hero + sticky sidebar nav.
-   Loaded after shared.css. Still phone-safe: only (min-width: 900px) rules. */
+/* Draft A — "Signal" v2: full editorial redesign. Loaded after shared.css.
+   Only (min-width: 900px) rules; mobile untouched. */
 
 @media (min-width: 900px) {
-  /* ---- hero becomes a two-column editorial layout ---- */
+  /* ================= hero: full-viewport two-column editorial ================= */
   .top {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-content: center;
     align-items: center;
-    min-height: calc(100vh - 70px);
-    padding: 0 40px 120px;
-    gap: 40px;
+    min-height: calc(100svh - 76px);
+    padding: 48px 48px 140px;
+    gap: 32px 64px;
   }
-  .top h1 { grid-column: 1; grid-row: 1; font-size: clamp(3rem, 5.6vw, 5.4rem); line-height: .95; }
-  .proofline { grid-column: 1; grid-row: 2; justify-self: start; }
-  .top .quotes { grid-column: 1 / -1; grid-row: 3; }
-  .top .stack { grid-column: 1; grid-row: 4; }
-  .top .ctas { grid-column: 1; grid-row: 5; max-width: 560px; }
-  .top .ship-line { grid-column: 1; grid-row: 6; justify-self: start; }
+  .top h1 { grid-column: 1; grid-row: 1 / 3; font-size: clamp(3.4rem, 6vw, 6rem); line-height: .92; align-self: end; }
+  .top h1 em { display: inline-block; }
+  .proofline { grid-column: 1; grid-row: 3; justify-self: start; }
+  .top .quotes { grid-column: 1 / -1; grid-row: 4; }
+  .top .stack { grid-column: 1; grid-row: 5; }
+  .top .ctas { grid-column: 1; grid-row: 6; max-width: 720px; }
+  .top .ship-line { grid-column: 1; grid-row: 7; justify-self: start; }
   .top .top-art {
-    grid-column: 2; grid-row: 1 / 6;
-    width: min(42vw, 560px); margin: 0;
-    justify-self: end; align-self: center;
-    position: static; transform: rotate(-4deg);
+    grid-column: 2; grid-row: 1 / 7;
+    width: min(40vw, 620px); margin: 0;
+    justify-self: center; align-self: center;
+    position: static; transform: rotate(-5deg);
   }
+  /* deepen the flashlight beam for the bigger hero */
+  .top { background: radial-gradient(90% 80% at 72% 20%, rgba(182, 255, 59, .2), transparent 60%); }
+  .top::after { height: 60px; }
 
-  /* ---- sticky section rail on the left of wide screens ---- */
-  @media (min-width: 1280px) {
-    main { position: relative; }
-    main::before {
-      content: ""; position: fixed; left: 24px; top: 50%; transform: translateY(-50%);
-      width: 3px; height: 120px; background: var(--line);
-    }
-  }
+  /* ================= scam: 4-wide quote wall ================= */
+  .scam .quotes { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .scam .quote { grid-template-columns: 1fr; }
+  .scam .quote img { display: none; }
+  .scam .quote q { font-size: 1.05rem; }
+  .scam > .wrap > p { margin-bottom: 32px; }
 
-  /* ---- scam section: quote wall, not a swipe row ---- */
-  .scam .quotes { grid-template-columns: repeat(4, 1fr); }
-  .scam > .wrap > p { max-width: 60ch; }
+  /* ================= menu: wider price chips ================= */
+  .mprices .row { align-items: baseline; }
+  .mprices .row b { flex-basis: 260px; font-size: 1rem; }
 
-  /* ---- menu: two-column price grid inside each open item ---- */
-  .mprices .row { align-items: center; }
-  .mprices .row b { flex-basis: 220px; }
-
-  /* ---- vouch wall: 8 columns ---- */
+  /* ================= vouch wall ================= */
   @media (min-width: 1280px) { .vgrid { grid-template-columns: repeat(8, 1fr); } }
+  .more { margin-top: 32px; }
+  .btn { min-height: 56px; padding: 0 32px; font-size: .95rem; }
 
-  /* ---- footer section: shipping + faq side by side ---- */
-  .end { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; align-items: start; }
+  /* ================= footer: shipping | faq two columns ================= */
+  .end { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 72px; align-items: start; }
   .end > .sec-k, .end > h2 { grid-column: 1 / -1; }
-  .end > .ship-rows { grid-column: 1; }
-  .end > .faq { grid-column: 2; }
-  .end > .links, .end > .ctas, .end > .ship-line { grid-column: 1 / -1; justify-self: center; }
-  .end > .ctas { width: min(560px, 100%); }
+  .end > .ship-rows { grid-column: 1; grid-row: 3; align-self: start; }
+  .end > .faq { grid-column: 2; grid-row: 3 / 5; }
+  .end > .links { grid-column: 1 / -1; grid-row: 5; justify-self: center; gap: 12px 40px; }
+  .end > .ctas { grid-column: 1 / -1; grid-row: 6; justify-self: center; width: min(760px, 100%); }
+  .end > .ship-line { grid-column: 1 / -1; grid-row: 7; justify-content: center; }
 }

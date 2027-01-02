@@ -11,7 +11,7 @@ Every rule in `shared.css` and in each draft's `style.css` sits inside
 `proof.css` / `night.css` / `coach.css` / JS as the live site and renders
 pixel-for-pixel the same. Above 900px, the new rules take over.
 
-## What was wrong with desktop
+## What was wrong with desktop (v1)
 
 - The whole page was a single 560px column floating in empty space on wide screens.
 - The hero headline stayed phone-sized (`clamp` capped at 3rem) with tiny 118px art.
@@ -20,6 +20,14 @@ pixel-for-pixel the same. Above 900px, the new rules take over.
 - No hover feedback anywhere (hover states are phone-heresy but desktop-standard).
 - The vouch grid showed 4 tiny thumbnails where 8+ fit comfortably.
 - The footer stacked shipping, FAQ, links and CTAs in one long single column.
+
+## v2 changes (current)
+
+- **Telegram/WhatsApp buttons are much bigger**: 96px tall, 68px icons, 1.5rem labels, in both hero and footer.
+- **Full redesign of every section**: wider 1240px shell, 120px section rhythm, full-viewport hero, hover states everywhere, desktop chrome for the vouch viewer.
+- Draft A hero: two-column editorial, headline up to 6rem, art up to 620px.
+- Draft B hero: centered compact, menu-first with dense 2-column price list.
+- Scam sections in both drafts become 4-wide text-only quote walls.
 
 ## Draft A — "Signal" (`a-signal/`)
 
