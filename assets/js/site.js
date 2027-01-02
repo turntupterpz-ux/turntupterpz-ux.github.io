@@ -46,7 +46,7 @@
     categories: [
       {
         id: "rosin", name: "Live Rosin", note: "100% solventless", render: "rosin",
-        blurb: "Pressed from fresh-frozen ice water hash. No solvents, ever.",
+        blurb: "Pressed with pressure and nothing else. No solvents, ever.",
         from: 25, unit: "g",
         strains: [
           { name: "Trop Cherry", type: "H", micron: "90–120µ", prices: [30, 85, 150, 260, 445] },
@@ -57,8 +57,8 @@
         ]
       },
       {
-        id: "sift", name: "Static Sift", note: "Dry sift hash", render: "sift",
-        blurb: "Trichome heads separated dry, then cleaned up with static.",
+        id: "sift", name: "Static Sift", note: "Dry sift", render: "sift",
+        blurb: "Fine heads separated dry, then cleaned up with static.",
         from: 30, unit: "g",
         strains: [
           { name: "Super Boof", type: "H" },
@@ -81,7 +81,7 @@
       },
       {
         id: "resin", name: "Live Resin", note: "Sauce & diamonds", render: "sauce",
-        blurb: "Fresh-frozen extract with the terps left in. Budget pick.",
+        blurb: "Full-flavor extract. Budget pick.",
         from: 20, unit: "g",
         strains: [
           { name: "Sour Tangie", type: "S-H" },

@@ -15,15 +15,15 @@
 
   // Short lines copied from real vouch screenshots; i is the screenshot's place in TT.vouches.
   const QUOTES = [
-    { i: 36, t: "Smell, taste, high are like nothing I've ever had before" },
+    { i: 36, t: "Smell, taste, effects are like nothing I've ever had before" },
     { i: 30, t: "It just landed after only two damn days" },
     { i: 66, t: "Hands down one of the best rosins I've ever tried" },
     { i: 19, t: "It's a breath of fresh air to find someone legit" },
-    { i: 57, t: "Great terps, great high, and a clean melt" },
-    { i: 45, t: "Wilson Zero, top 5 strains" },
+    { i: 57, t: "Great aroma, great effects, and a clean melt" },
+    { i: 45, t: "Wilson Zero, top 5 on the menu" },
     { i: 40, t: "Damn bruh that was quick, 2 day delivery" },
     { i: 69, t: "I've been scammed before and I'm so glad I got in touch with you" },
-    { i: 63, t: "The banana aroma, taste, and high are amazing" },
+    { i: 63, t: "The banana aroma, taste, and effects are amazing" },
     { i: 27, t: "You always come thru" }
   ];
   const SCAM_QUOTES = [
