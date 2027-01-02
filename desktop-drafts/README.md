@@ -1,5 +1,9 @@
 # Desktop drafts (mobile untouched)
 
+> **STATUS (2027-01-01):** Draft B "Ledger" won and was promoted to the live homepage.
+> Its rules now live in [assets/css/desktop.css](/C:/Users/Admin/Documents/GitHub/turntupterpz-ux.github.io/assets/css/desktop.css)
+> (loaded by `index.html` only). Draft A below is kept for reference.
+
 Two alternate **desktop-only** layouts for the live homepage. Both are pure CSS
 overrides layered on top of the existing stylesheets — the HTML content, copy,
 links, analytics hooks and every asset are identical to `index.html`.
