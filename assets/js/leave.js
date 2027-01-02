@@ -30,10 +30,6 @@
     return href.indexOf("sms:") === 0;
   }
 
-  function isWhatsAppLink(href) {
-    return href.indexOf("chat.whatsapp.com") !== -1 || href.indexOf("wa.me") !== -1;
-  }
-
   function copyTarget(href) {
     return isTextLink(href) ? decodeURIComponent(href.slice(4).split("?")[0]) : href;
   }
@@ -41,9 +37,6 @@
   function describe(href) {
     if (isTextLink(href)) {
       return { app: "Messages", button: "Copy my number", pasteInto: "Messages" };
-    }
-    if (isWhatsAppLink(href)) {
-      return { app: "WhatsApp", button: "Copy my WhatsApp link", pasteInto: browserName };
     }
     return { app: "Telegram", button: "Copy my Telegram link", pasteInto: browserName };
   }
@@ -67,12 +60,6 @@
         : "resolve?domain=" + telegram[2];
       return "intent://" + target + "#Intent;scheme=tg;package=org.telegram.messenger;"
         + "S.browser_fallback_url=" + encodeURIComponent(href) + ";end";
-    }
-
-    const whatsapp = href.match(/^https:\/\/(chat\.whatsapp\.com|wa\.me)\/(.+)$/);
-    if (whatsapp) {
-      return "intent://" + whatsapp[1] + "/" + whatsapp[2] + "#Intent;scheme=https;"
-        + "package=com.whatsapp;S.browser_fallback_url=" + encodeURIComponent(href) + ";end";
     }
 
     return null;

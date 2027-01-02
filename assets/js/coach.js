@@ -1,12 +1,12 @@
 // "Coach": helps visitors get out of TikTok / Instagram / Facebook's built-in browser,
-// which blocks Telegram and WhatsApp links. (Replaces leave.js on the homepage, menu and FAQ.)
+// which blocks Telegram links. (Replaces leave.js on the homepage, menu and FAQ.)
 //
 // Inside those apps only:
 //   · a hint chip near the top points at the app's ••• button the whole visit
-//   · tapping any Telegram or WhatsApp button (a.leaves-site) opens a coach card: a looping mini phone acts out
+//   · tapping any Telegram button (a.leaves-site) opens a coach card: a looping mini phone acts out
 //     the taps (••• → Open in browser → Order), with the steps listed and a Copy link fallback
 //   · "Got it" points an arrow at the real ••• button for a few seconds
-//   · on Android the link is first handed straight to the Telegram / WhatsApp app (same trick leave.js used)
+//   · on Android the link is first handed straight to the Telegram app (same trick leave.js used)
 // Everyone else never sees any of it. Test in a normal browser with ?sim=tiktok, ?sim=instagram or
 // ?sim=facebook on the end of the URL (add &os=android for the Android wording).
 (function () {
@@ -28,7 +28,7 @@
   let href = "https://t.me/addlist/u3J2k7PsK3w5MzQx";
 
   const html = `
-    <button class="cc-hint" type="button" aria-label="How to open Telegram and WhatsApp links">
+    <button class="cc-hint" type="button" aria-label="How to open Telegram links">
       <span class="cc-hint-up" aria-hidden="true">&uarr;</span>
       <span>Tap <b>&#8943;</b> &rarr; <b data-cc="menu"></b> to order</span>
     </button>
@@ -63,8 +63,6 @@
   // Android can still hand a link to the Telegram / WhatsApp app from inside the webview.
   function intentFor(link) {
     if (!android || sim) return null;
-    const wa = link.match(/^https:\/\/(chat\.whatsapp\.com|wa\.me)\/(.+)$/);
-    if (wa) return "intent://" + wa[1] + "/" + wa[2] + "#Intent;scheme=https;package=com.whatsapp;S.browser_fallback_url=" + encodeURIComponent(link) + ";end";
     const folder = link.match(/^https:\/\/t\.me\/addlist\/([^?#/]+)/);
     if (folder) return "intent://addlist?slug=" + folder[1] + "#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url=" + encodeURIComponent(link) + ";end";
     const user = link.match(/^https:\/\/t\.me\/([A-Za-z0-9_]+)(?:\?text=(.*))?$/);
@@ -100,7 +98,7 @@
 
   function open(link) {
     if (link) href = link.href;
-    const target = /^sms:/i.test(href) ? "SMS/iMessage" : /whatsapp\.com|wa\.me/.test(href) ? "WhatsApp" : "Telegram";
+    const target = /^sms:/i.test(href) ? "SMS/iMessage" : "Telegram";
     document.querySelectorAll("[data-cc-target]").forEach((n) => { n.textContent = target; });
     $(".cc").dataset.target = target.toLowerCase();
     $(".m-order").textContent = target === "SMS/iMessage" ? "Text" : "Order";

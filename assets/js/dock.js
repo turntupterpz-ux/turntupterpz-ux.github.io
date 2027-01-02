@@ -1,4 +1,4 @@
-// Homepage: copies the Telegram/WhatsApp pair into a dock at the bottom of the screen (the thumb zone).
+// Homepage: copies the Telegram button into a dock at the bottom of the screen (the thumb zone).
 // It shows only while neither of the page's own button pairs is visible, so there is never a double.
 (function () {
   function start() {

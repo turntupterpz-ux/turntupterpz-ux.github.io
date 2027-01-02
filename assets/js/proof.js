@@ -57,10 +57,11 @@
         c.tiers.forEach(([w, p]) => row.appendChild(el("span", { class: "p", text: w + " " + money(p) })));
         prices.appendChild(row);
       } else {
+        const labels = c.weightLabels || W;
         const groups = c.prices ? [[c.strains.map((s) => s.name).join(" · "), c.prices]] : c.strains.map((s) => [s.name, s.prices]);
         groups.forEach(([name, list]) => {
           const row = el("div", { class: "row" }, [el("b", { text: name })]);
-          list.forEach((p, j) => row.appendChild(el("span", { class: "p", text: W[j] + " " + money(p) })));
+          list.forEach((p, j) => row.appendChild(el("span", { class: "p", text: labels[j] + " " + money(p) })));
           prices.appendChild(row);
         });
       }

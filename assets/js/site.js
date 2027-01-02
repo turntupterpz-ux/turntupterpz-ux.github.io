@@ -35,15 +35,13 @@
     menu: "https://t.me/addlist/u3J2k7PsK3w5MzQx",
     order: "https://t.me/addlist/u3J2k7PsK3w5MzQx", // every "Order" button goes to the channels
     telegram: "https://t.me/TurntUpTerp", // personal account: questions and FaceTime
-    whatsapp: "https://chat.whatsapp.com/EFWxsFvZWVY8gKT7GFppgF", // WhatsApp group, next to every channel button
     facetime: "https://t.me/TurntUpTerp?text=" + encodeURIComponent("Hey, I'd like to schedule a quick FaceTime to see my order before I buy"),
-    menuImage: ASSETS + "images/menu/menu-r7.webp",
     ask: () => "https://t.me/addlist/u3J2k7PsK3w5MzQx", // "Ask about this" on product cards goes to the channels too
   };
 
-  // Copied from the 10/14/26 menu image (menu-r7). Update here and every draft follows.
+  // Copied from the 1/1/27 menu. Update here and every page follows.
   const menu = {
-    updated: "Oct 14",
+    updated: "Jan 1",
     weights: ["1g", "3.5g", "7g", "14g", "28.5g"],
     categories: [
       {
@@ -51,69 +49,76 @@
         blurb: "Pressed from fresh-frozen ice water hash. No solvents, ever.",
         from: 25, unit: "g",
         strains: [
-          { name: "Banana Cake", type: "I-H", micron: "90–120µ", tag: "Pink rosin · Top shelf", prices: [30, 85, 150, 260, 445] },
+          { name: "Trop Cherry", type: "H", micron: "90–120µ", prices: [30, 85, 150, 260, 445] },
+          { name: "Permanent Marker", type: "I-H", micron: "90–120µ", prices: [30, 85, 145, 250, 420] },
+          { name: "RS11", type: "I-H", micron: "90–120µ", prices: [30, 85, 145, 250, 420] },
           { name: "Wilson Zero", type: "H", micron: "90–120µ", prices: [30, 85, 145, 250, 420] },
-          { name: "Grape Gas", type: "H", micron: "90–120µ", prices: [30, 85, 145, 250, 420] },
-          { name: "Papaya", type: "I", micron: "90–120µ", prices: [25, 80, 140, 245, 415] }
+          { name: "Gelato 41", type: "S-H", micron: "73–90µ", prices: [25, 80, 140, 230, 400] }
         ]
-      },
-      {
-        id: "diamonds", name: "Diamonds", note: " crystalline", render: "diamonds",
-        blurb: "Crystalline extracts. The strongest value per gram on the menu.",
-        from: 15, unit: "g",
-        strains: [
-          { name: "Purple Punch", type: "I" }
-        ],
-        prices: [15, 30, 45, 75, 120]
       },
       {
         id: "sift", name: "Static Sift", note: "Dry sift hash", render: "sift",
         blurb: "Trichome heads separated dry, then cleaned up with static.",
         from: 30, unit: "g",
         strains: [
-          { name: "White Truffle", type: "I-H" },
-          { name: "Honey Banana", type: "H" }
+          { name: "Super Boof", type: "H" },
+          { name: "Cap Junky", type: "H" },
+          { name: "Watermelon Zkittlez", type: "I-H" },
+          { name: "Grape Cream Cake", type: "I-H" },
+          { name: "White Runtz", type: "H" }
         ],
         prices: [30, 115, 185, 250, 450]
+      },
+      {
+        id: "diamonds", name: "Diamonds", note: " crystalline", render: "diamonds",
+        blurb: "Crystalline extracts. The strongest value per gram on the menu.",
+        from: 15, unit: "g",
+        strains: [
+          { name: "Biscotti", type: "I-H" },
+          { name: "Kush Cake", type: "I-H" }
+        ],
+        prices: [15, 30, 45, 75, 120]
       },
       {
         id: "resin", name: "Live Resin", note: "Sauce & diamonds", render: "sauce",
         blurb: "Fresh-frozen extract with the terps left in. Budget pick.",
         from: 20, unit: "g",
         strains: [
-          { name: "Chemdawg", type: "H" },
-          { name: "Cereal Milk", type: "H" }
+          { name: "Sour Tangie", type: "S-H" },
+          { name: "Motorbreath", type: "I-H" }
         ],
         prices: [20, 40, 55, 80, 145]
       },
       {
-        id: "crumble", name: "Crumble", note: "Budget friendly", render: "crumble",
-        blurb: "Dry, easy-to-handle crumble priced by the half and full zip.",
-        from: 65, unit: "½ zip",
-        strains: [
-          { name: "Mango Mintz", type: "H" }
-        ],
-        tiers: [["1/2 zip", 65], ["1 zip", 85], ["2 zip", 145]]
-      },
-      {
-        id: "sugar", name: "Sugar", note: "Budget friendly", render: "crumble",
-        blurb: "Wet, sugary priced by the half and full zip.",
-        from: 75, unit: "½ zip",
-        strains: [
-          { name: "MAC 1", type: "H" }
-        ],
-        tiers: [["1/2 zip", 75], ["1 zip", 95], ["2 zip", 160]]
-      },
-      {
-        id: "disposable", name: "Disposables", note: "2g melted diamond", render: "disposable",
+        id: "disposable", name: "2G Melted Diamonds Disposable", note: "2g melted diamond", render: "disposable",
         photo: "images/products/disposable-2g-wide.webp",
         blurb: "Melted-diamond 2g disposables. Cheaper the more you grab.",
-        from: "17.50", unit: "ea",
+        from: "13.50", unit: "ea",
         strains: [
           { name: "Blue Zushi", type: "I-H" },
-          { name: "Trop Cherry", type: "S-H" }
+          { name: "Marshmallow OG", type: "H" }
         ],
-        tiers: [["1+ each", 25], ["5+ each", 20], ["10+ each", "17.50"]]
+        tiers: [["1+ each", 20], ["5+ each", "17.50"], ["20+ each", "13.50"]]
+      },
+      {
+        id: "shatter", name: "BHO Shatter", note: "Budget friendly", render: "crumble",
+        blurb: "Glassy BHO shatter priced by the half and full zip.",
+        from: 65, unit: "½ zip",
+        strains: [
+          { name: "GG4", type: "I-H" },
+          { name: "Wedding Pie", type: "I-H" }
+        ],
+        tiers: [["1/2", 65], ["1 zip", 100], ["2 zip", 180]]
+      },
+      {
+        id: "badder", name: "Cured Badder", note: "Budget friendly", render: "crumble",
+        blurb: "Soft, creamy cured badder in gram-friendly jars.",
+        from: 55, unit: "14g",
+        strains: [
+          { name: "Jack Herer", type: "S-H" },
+          { name: "Wedding Cake", type: "I-H" }
+        ],
+        prices: [55, 95, 150], weightLabels: ["14g", "28.5g", "57g"]
       }
     ],
     types: { "I": "Indica", "I-H": "Indica hybrid", "H": "Hybrid", "S-H": "Sativa hybrid", "S": "Sativa" }

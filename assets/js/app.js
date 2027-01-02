@@ -29,12 +29,12 @@
     document.querySelector("#sheetBlurb").textContent = c.blurb;
 
     prices.replaceChildren();
-    if (c.prices) prices.appendChild(seg(menu.weights, c.prices));
+    if (c.prices) prices.appendChild(seg(c.weightLabels || menu.weights, c.prices));
     if (c.tiers) prices.appendChild(seg(c.tiers.map((t) => t[0]), c.tiers.map((t) => t[1])));
     if (c.id === "rosin") {
       prices.appendChild(el("div", { class: "rosin-rows" }, c.strains.map((s) =>
         el("div", {}, [
-          el("span", { html: "<b>" + s.name + "</b><small>" + s.type + " · " + s.micron + (s.tag ? " · " + s.tag : "") + "</small>" }),
+          el("span", { html: "<b>" + s.name + "</b><small>" + (s.type ? s.type + (s.micron ? " · " + s.micron : "") : s.micron || "") + (s.tag ? " · " + s.tag : "") + "</small>" }),
           el("em", { text: "$" + s.prices[0] + " – $" + s.prices[4] })
         ]))));
       prices.appendChild(el("p", { class: "fine", text: "1g to 28.5g. Full price ladder in the menu." }));
